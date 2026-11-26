@@ -7,6 +7,8 @@ __pycache__/
 logs/
 results/
 .code-review-graph/
+.playwright-mcp/
 report/word/
+wort-report/
 AGENTS.md
 opencode.jsonc

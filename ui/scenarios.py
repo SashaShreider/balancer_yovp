@@ -26,11 +26,12 @@ SCENARIOS = [
         "id": "slow-a",
         "name": "Замедление A",
         "description": (
-            "Задержка A поднимается до 500 мс, выполняется проба. "
-            "12 последовательных запросов должны уйти на B: "
-            "оценка A становится выше."
+            "Задержка A поднимается до 500 мс без принудительной пробы. "
+            "100 последовательных запросов: оценка A постепенно растёт по α, "
+            "выбор переходит на B и C. Серверы перезапускаются перед "
+            "следующим сценарием."
         ),
-        "duration": "≈ 8 с",
+        "duration": "≈ 30 с",
     },
     {
         "id": "failover",
@@ -46,7 +47,7 @@ SCENARIOS = [
         "id": "load",
         "name": "Нагрузочный опыт",
         "description": (
-            "600 запросов, 20 параллельных, каждый пятый — 600 мс. "
+            "800 запросов, 20 параллельных, каждый пятый — 600 мс. "
             "Показывает распределение и максимальное число активных "
             "соединений на каждом сервере."
         ),
@@ -56,9 +57,10 @@ SCENARIOS = [
         "id": "alpha",
         "name": "Сравнение α",
         "description": (
-            "Две фазы по 300 запросов: α = 0,2 и α = 0,8. "
-            "Перед каждой фазой оценки и seq сбрасываются. "
-            "Сравниваются назначения, среднее и медиана."
+            "Две фазы по 300 запросов: α = 0,2 и α = 0,8; "
+            "15 параллельных потоков. В каждой фазе каждый пятый запрос "
+            "получает задержку 600 мс. Перед каждой фазой оценки и seq "
+            "сбрасываются. Сравниваются назначения, среднее и медиана."
         ),
         "duration": "≈ 25 с",
     },
@@ -406,24 +408,19 @@ class ScenarioRunner:
         self.result["note"] = "Ожидается A ≈ 28, B = 1, C = 1"
 
     async def _slow_a(self) -> None:
-        backend = self._backend("A")
-        default_delay = backend.base_delay_ms
-        self._set_step("Задержка A = 500 мс")
+        self._set_step("Задержка A = 500 мс, без принудительной пробы")
         await self._control("A", {"delay_ms": 500})
         self._mark("A замедлен")
-        await reprobe_backend(self.app, backend)
-        self._set_step("12 последовательных запросов")
-        results = await self._load(12, 1, prefix="slow")
+        self._set_step("100 последовательных запросов")
+        results = await self._load(100, 1, prefix="slow")
         self.result = self._summary(results)
-        self.result["note"] = "Ожидается переход обычных запросов на B"
-        self._set_step("Возврат задержки A")
-        if default_delay is not None:
-            await self._control("A", {"delay_ms": default_delay})
-            await reprobe_backend(self.app, backend)
-        self._mark("A восстановлен")
+        self.result["note"] = (
+            "Оценка A растёт постепенно; серверы перезапускаются "
+            "перед следующим сценарием"
+        )
 
     async def _failover(self) -> None:
-        self._set_step("Нагрузка 360 запросов, 8 параллельных")
+        self._set_step("Нагрузка 360 запросов, 4 параллельных")
         load = asyncio.create_task(
             self._load(360, 4, prefix="failover")
         )
@@ -442,9 +439,9 @@ class ScenarioRunner:
         )
 
     async def _load_scenario(self) -> None:
-        self._set_step("600 запросов, 20 параллельных, каждый 5-й медленный")
+        self._set_step("800 запросов, 20 параллельных, каждый 5-й медленный")
         results = await self._load(
-            600,
+            800,
             20,
             prefix="load",
             slow_every=5,

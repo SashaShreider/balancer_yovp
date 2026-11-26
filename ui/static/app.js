@@ -150,18 +150,18 @@ function svgElement(name, attributes, text) {
   return element;
 }
 
-function renderChart(timeline) {
-  const container = $("chart");
+function renderChart(containerId, timeline, options = {}) {
+  const container = $(containerId);
   container.innerHTML = "";
-  const samples = timeline?.samples ?? [];
+  const samples = timeline?.[options.key ?? "samples"] ?? [];
   if (!samples.length) {
-    container.textContent = "Данных пока нет.";
+    container.textContent = options.emptyText ?? "Данных пока нет.";
     return;
   }
 
   const width = 920;
   const height = 320;
-  const left = 48;
+  const left = 56;
   const right = 18;
   const top = 72;
   const bottom = 42;
@@ -169,9 +169,19 @@ function renderChart(timeline) {
   const plotHeight = height - top - bottom;
 
   const ids = timeline.ids ?? [];
-  const values = samples.flatMap((sample) => sample.values ?? []);
-  const maxValue = Math.max(1, ...values);
-  const yMax = Math.max(5, Math.ceil(maxValue / 5) * 5);
+  const values = samples.flatMap((sample) =>
+    (sample.values ?? []).filter(
+      (value) => value !== null && value !== undefined
+    )
+  );
+  const maxValue = values.length ? Math.max(...values) : 0;
+  let step = options.step ?? 5;
+  if (typeof step === "function") {
+    step = step(maxValue);
+  }
+  const minTop = options.minTop ?? step;
+  const yMax = Math.max(minTop, Math.ceil(maxValue / step) * step);
+  const ticks = Math.max(1, Math.round(yMax / step));
   const markerTimes = (timeline.markers ?? []).map((marker) => marker.t);
   const xMin = Math.min(samples[0].t, ...markerTimes);
   const xMax = Math.max(samples[samples.length - 1].t, xMin + 0.5);
@@ -183,11 +193,11 @@ function renderChart(timeline) {
   const svg = svgElement("svg", {
     viewBox: `0 0 ${width} ${height}`,
     role: "img",
-    "aria-label": "График активных соединений",
+    "aria-label": options.ariaLabel ?? "График",
   });
 
-  for (let index = 0; index <= 5; index += 1) {
-    const value = (yMax / 5) * index;
+  for (let index = 0; index <= ticks; index += 1) {
+    const value = (yMax / ticks) * index;
     const yPos = y(value);
     svg.appendChild(
       svgElement("line", {
@@ -279,7 +289,7 @@ function renderChart(timeline) {
         "text-anchor": "middle",
         transform: `rotate(-90 14 ${top + plotHeight / 2})`,
       },
-      "Активные соединения"
+      options.yLabel ?? "Значение"
     )
   );
 
@@ -319,21 +329,29 @@ function renderChart(timeline) {
   ids.forEach((backendId, backendIndex) => {
     const color = COLORS[backendIndex % COLORS.length];
     let path = "";
-    samples.forEach((sample, sampleIndex) => {
-      const value = sample.values?.[backendIndex] ?? 0;
+    let previousValue = null;
+    samples.forEach((sample) => {
+      const value = sample.values?.[backendIndex];
+      if (value === null || value === undefined) {
+        previousValue = null;
+        return;
+      }
       const xPos = x(sample.t).toFixed(1);
       const yPos = y(value).toFixed(1);
-      if (sampleIndex === 0) {
+      if (previousValue === null) {
         path += `M ${xPos} ${yPos}`;
+      } else if (value === previousValue) {
+        path += ` L ${xPos} ${yPos}`;
       } else {
-        const previous =
-          samples[sampleIndex - 1].values?.[backendIndex] ?? 0;
-        path += ` L ${xPos} ${y(previous).toFixed(1)} L ${xPos} ${yPos}`;
+        path += ` L ${xPos} ${y(previousValue).toFixed(1)} L ${xPos} ${yPos}`;
       }
+      previousValue = value;
     });
-    svg.appendChild(
-      svgElement("path", { d: path, stroke: color, class: "series" })
-    );
+    if (path) {
+      svg.appendChild(
+        svgElement("path", { d: path, stroke: color, class: "series" })
+      );
+    }
   });
 
   const legend = svgElement("g", {});
@@ -618,7 +636,22 @@ function render(data) {
     renderBackends(tbody, data.backends);
   }
 
-  renderChart(data.timeline);
+  renderChart("chart-estimates", data.timeline, {
+    key: "estimates",
+    yLabel: "Оценка задержки, мс",
+    step: (max) => (max > 300 ? 100 : 50),
+    minTop: 100,
+    emptyText: "Оценок пока нет.",
+    ariaLabel: "График сглаженных оценок задержки",
+  });
+  renderChart("chart", data.timeline, {
+    key: "samples",
+    yLabel: "Активные соединения",
+    step: 5,
+    minTop: 5,
+    emptyText: "Данных пока нет.",
+    ariaLabel: "График активных соединений",
+  });
   renderScenarios(scenario);
   renderResults(data);
 

@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Least Time Balancer</title>
-  <link rel="stylesheet" href="/ui/static/style.css?v=7">
+  <link rel="stylesheet" href="/ui/static/style.css?v=8">
 </head>
 <body>
   <header>
@@ -42,8 +42,15 @@
 
       <section class="card">
         <div class="section-head">
-          <h2>Активные соединения</h2>
+          <h2>Оценки задержек</h2>
           <button id="clear-view">Остановить и очистить журнал</button>
+        </div>
+        <div id="chart-estimates" class="chart"></div>
+      </section>
+
+      <section class="card">
+        <div class="section-head">
+          <h2>Активные соединения</h2>
         </div>
         <div id="chart" class="chart"></div>
       </section>
@@ -74,6 +81,6 @@
     </aside>
   </div>
 
-  <script src="/ui/static/app.js?v=7"></script>
+  <script src="/ui/static/app.js?v=8"></script>
 </body>
 </html>

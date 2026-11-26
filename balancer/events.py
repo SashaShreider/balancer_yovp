@@ -31,7 +31,13 @@ class EventLog:
             **fields,
         }
         self.recent.append(event)
-        if msg in ("assignment", "request", "scenario_marker"):
+        if msg in (
+            "assignment",
+            "request",
+            "estimate_update",
+            "probe_ok",
+            "scenario_marker",
+        ):
             self.graph_events.append(event)
         self.file.write(json.dumps(event, ensure_ascii=False) + "\n")
         self.file.flush()
