@@ -2,9 +2,11 @@
 
 HTTP-балансировщик Least Time для трёх локальных серверов.
 
-## Запуск
+## Установка зависимостей
 
-Из корня проекта. Если `.venv` ещё нет (например, после `git clone`):
+Из корня проекта. Выберите один из вариантов.
+
+### Локально
 
 ```powershell
 python -m venv .venv
@@ -12,15 +14,29 @@ python -m venv .venv
 python -m pip install -r requirements.txt
 ```
 
-В дальнейшем достаточно активировать окружение:
+В дальнейшем в каждом новом терминале активируйте окружение:
 
 ```powershell
 .\.venv\Scripts\Activate.ps1
 ```
 
-Если команды Python не запускаются, сначала выполните эту команду — она активирует `.venv`.
+Если PowerShell запрещает запуск скриптов, разрешите его для текущего окна:
 
-В отдельных терминалах:
+```powershell
+Set-ExecutionPolicy -Scope Process Bypass
+```
+
+### Глобально
+
+Зависимости установятся в системный Python, и активировать `.venv` не нужно:
+
+```powershell
+python -m pip install -r requirements.txt
+```
+
+## Запуск
+
+Из корня проекта, в отдельных терминалах:
 
 ```powershell
 python -m testbackend --id A --port 9001 --delay 50ms
@@ -41,6 +57,5 @@ python -m loadgen --requests 800 --concurrency 20 --slow-every 5 --slow-delay 60
 ## Тесты
 
 ```powershell
-python -m pip install -r requirements-dev.txt
 python -m pytest tests -q
 ```
