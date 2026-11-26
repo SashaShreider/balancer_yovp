@@ -1,0 +1,19 @@
+{"time": "2026-11-26T11:50:41.542804+03:00", "msg": "probe_ok", "backend": "A", "measured_ms": 57.88, "estimate_ms": 57.88}
+{"time": "2026-11-26T11:50:41.543097+03:00", "msg": "backend_up", "backend": "A", "probe_ms": 57.88}
+{"time": "2026-11-26T11:50:41.657562+03:00", "msg": "probe_ok", "backend": "B", "measured_ms": 111.84, "estimate_ms": 111.84}
+{"time": "2026-11-26T11:50:41.657676+03:00", "msg": "backend_up", "backend": "B", "probe_ms": 111.84}
+{"time": "2026-11-26T11:50:41.824475+03:00", "msg": "probe_ok", "backend": "C", "measured_ms": 163.48, "estimate_ms": 163.48}
+{"time": "2026-11-26T11:50:41.824713+03:00", "msg": "backend_up", "backend": "C", "probe_ms": 163.48}
+{"time": "2026-11-26T11:50:41.824829+03:00", "msg": "scenario", "scenario": "errors", "phase": "started"}
+{"time": "2026-11-26T11:50:41.824871+03:00", "msg": "scenario_marker", "scenario": "errors", "label": "Старт сценария"}
+{"time": "2026-11-26T11:50:41.827990+03:00", "msg": "assignment", "seq": 1, "request_id": "errors-6-1", "backend": "A", "mode": "normal", "estimates_ms": {"A": 57.88, "B": 111.84, "C": 163.48}}
+{"time": "2026-11-26T11:50:41.891346+03:00", "msg": "estimate_update", "backend": "A", "old_ms": 57.88, "measured_ms": 63.21, "new_ms": 58.94, "alpha": 0.2}
+{"time": "2026-11-26T11:50:41.891535+03:00", "msg": "request", "seq": 1, "request_id": "errors-6-1", "backend": "A", "status": 200, "result": "ok", "duration_ms": 63.21, "mode": "normal", "estimate_before_ms": 57.88, "estimate_after_ms": 58.94}
+{"time": "2026-11-26T11:50:41.893018+03:00", "msg": "scenario_marker", "scenario": "errors", "label": "обычный"}
+{"time": "2026-11-26T11:50:41.896498+03:00", "msg": "assignment", "seq": 2, "request_id": "errors-6-2", "backend": "A", "mode": "normal", "estimates_ms": {"A": 58.94, "B": 111.84, "C": 163.48}}
+{"time": "2026-11-26T11:50:41.957448+03:00", "msg": "request", "seq": 2, "request_id": "errors-6-2", "backend": "A", "status": 500, "result": "upstream_error", "duration_ms": 60.8, "mode": "normal", "estimate_before_ms": 58.94, "estimate_after_ms": 58.94}
+{"time": "2026-11-26T11:50:41.958670+03:00", "msg": "scenario_marker", "scenario": "errors", "label": "status=500"}
+{"time": "2026-11-26T11:50:41.961414+03:00", "msg": "assignment", "seq": 3, "request_id": "errors-6-3", "backend": "A", "mode": "normal", "estimates_ms": {"A": 58.94, "B": 111.84, "C": 163.48}}
+{"time": "2026-11-26T11:50:43.964694+03:00", "msg": "request", "seq": 3, "request_id": "errors-6-3", "backend": "A", "status": 504, "result": "timeout", "duration_ms": 2002.36, "mode": "normal", "estimate_before_ms": 58.94, "estimate_after_ms": 58.94}
+{"time": "2026-11-26T11:50:43.968366+03:00", "msg": "scenario_marker", "scenario": "errors", "label": "delay=3s"}
+{"time": "2026-11-26T11:50:43.968566+03:00", "msg": "scenario", "scenario": "errors", "phase": "finished", "result": {"requests": [{"label": "обычный", "request_id": "errors-6-1", "status": 200, "backend": "A", "ms": 67.9, "error": null}, {"label": "status=500", "request_id": "errors-6-2", "status": 500, "backend": "A", "ms": 65.5, "error": null}, {"label": "delay=3s", "request_id": "errors-6-3", "status": 504, "backend": "", "ms": 2009.6, "error": null}], "note": "500 передаётся, delay=3s даёт 504 через 2 с"}}

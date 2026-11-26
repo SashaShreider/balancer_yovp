@@ -1,0 +1,99 @@
+{"time": "2026-11-26T11:49:58.728660+03:00", "msg": "probe_ok", "backend": "A", "measured_ms": 58.11, "estimate_ms": 58.11}
+{"time": "2026-11-26T11:49:58.729007+03:00", "msg": "backend_up", "backend": "A", "probe_ms": 58.11}
+{"time": "2026-11-26T11:49:58.841401+03:00", "msg": "probe_ok", "backend": "B", "measured_ms": 109.4, "estimate_ms": 109.4}
+{"time": "2026-11-26T11:49:58.841495+03:00", "msg": "backend_up", "backend": "B", "probe_ms": 109.4}
+{"time": "2026-11-26T11:49:59.010558+03:00", "msg": "probe_ok", "backend": "C", "measured_ms": 167.02, "estimate_ms": 167.02}
+{"time": "2026-11-26T11:49:59.010662+03:00", "msg": "backend_up", "backend": "C", "probe_ms": 167.02}
+{"time": "2026-11-26T11:49:59.010748+03:00", "msg": "scenario", "scenario": "baseline", "phase": "started"}
+{"time": "2026-11-26T11:49:59.010853+03:00", "msg": "scenario_marker", "scenario": "baseline", "label": "Старт сценария"}
+{"time": "2026-11-26T11:49:59.013833+03:00", "msg": "assignment", "seq": 1, "request_id": "baseline-1-1", "backend": "A", "mode": "normal", "estimates_ms": {"A": 58.11, "B": 109.4, "C": 167.02}}
+{"time": "2026-11-26T11:49:59.084692+03:00", "msg": "estimate_update", "backend": "A", "old_ms": 58.11, "measured_ms": 70.71, "new_ms": 60.63, "alpha": 0.2}
+{"time": "2026-11-26T11:49:59.084794+03:00", "msg": "request", "seq": 1, "request_id": "baseline-1-1", "backend": "A", "status": 200, "result": "ok", "duration_ms": 70.71, "mode": "normal", "estimate_before_ms": 58.11, "estimate_after_ms": 60.63}
+{"time": "2026-11-26T11:49:59.087081+03:00", "msg": "assignment", "seq": 2, "request_id": "baseline-1-2", "backend": "A", "mode": "normal", "estimates_ms": {"A": 60.63, "B": 109.4, "C": 167.02}}
+{"time": "2026-11-26T11:49:59.153189+03:00", "msg": "estimate_update", "backend": "A", "old_ms": 60.63, "measured_ms": 65.94, "new_ms": 61.69, "alpha": 0.2}
+{"time": "2026-11-26T11:49:59.153384+03:00", "msg": "request", "seq": 2, "request_id": "baseline-1-2", "backend": "A", "status": 200, "result": "ok", "duration_ms": 65.94, "mode": "normal", "estimate_before_ms": 60.63, "estimate_after_ms": 61.69}
+{"time": "2026-11-26T11:49:59.155866+03:00", "msg": "assignment", "seq": 3, "request_id": "baseline-1-3", "backend": "A", "mode": "normal", "estimates_ms": {"A": 61.69, "B": 109.4, "C": 167.02}}
+{"time": "2026-11-26T11:49:59.208479+03:00", "msg": "estimate_update", "backend": "A", "old_ms": 61.69, "measured_ms": 52.48, "new_ms": 59.85, "alpha": 0.2}
+{"time": "2026-11-26T11:49:59.208581+03:00", "msg": "request", "seq": 3, "request_id": "baseline-1-3", "backend": "A", "status": 200, "result": "ok", "duration_ms": 52.48, "mode": "normal", "estimate_before_ms": 61.69, "estimate_after_ms": 59.85}
+{"time": "2026-11-26T11:49:59.214294+03:00", "msg": "assignment", "seq": 4, "request_id": "baseline-1-4", "backend": "A", "mode": "normal", "estimates_ms": {"A": 59.85, "B": 109.4, "C": 167.02}}
+{"time": "2026-11-26T11:49:59.282298+03:00", "msg": "estimate_update", "backend": "A", "old_ms": 59.85, "measured_ms": 67.83, "new_ms": 61.44, "alpha": 0.2}
+{"time": "2026-11-26T11:49:59.282580+03:00", "msg": "request", "seq": 4, "request_id": "baseline-1-4", "backend": "A", "status": 200, "result": "ok", "duration_ms": 67.83, "mode": "normal", "estimate_before_ms": 59.85, "estimate_after_ms": 61.44}
+{"time": "2026-11-26T11:49:59.284879+03:00", "msg": "assignment", "seq": 5, "request_id": "baseline-1-5", "backend": "A", "mode": "normal", "estimates_ms": {"A": 61.44, "B": 109.4, "C": 167.02}}
+{"time": "2026-11-26T11:49:59.345753+03:00", "msg": "estimate_update", "backend": "A", "old_ms": 61.44, "measured_ms": 60.74, "new_ms": 61.3, "alpha": 0.2}
+{"time": "2026-11-26T11:49:59.345883+03:00", "msg": "request", "seq": 5, "request_id": "baseline-1-5", "backend": "A", "status": 200, "result": "ok", "duration_ms": 60.74, "mode": "normal", "estimate_before_ms": 61.44, "estimate_after_ms": 61.3}
+{"time": "2026-11-26T11:49:59.349725+03:00", "msg": "assignment", "seq": 6, "request_id": "baseline-1-6", "backend": "A", "mode": "normal", "estimates_ms": {"A": 61.3, "B": 109.4, "C": 167.02}}
+{"time": "2026-11-26T11:49:59.402834+03:00", "msg": "estimate_update", "backend": "A", "old_ms": 61.3, "measured_ms": 52.92, "new_ms": 59.63, "alpha": 0.2}
+{"time": "2026-11-26T11:49:59.403192+03:00", "msg": "request", "seq": 6, "request_id": "baseline-1-6", "backend": "A", "status": 200, "result": "ok", "duration_ms": 52.92, "mode": "normal", "estimate_before_ms": 61.3, "estimate_after_ms": 59.63}
+{"time": "2026-11-26T11:49:59.408489+03:00", "msg": "assignment", "seq": 7, "request_id": "baseline-1-7", "backend": "A", "mode": "normal", "estimates_ms": {"A": 59.63, "B": 109.4, "C": 167.02}}
+{"time": "2026-11-26T11:49:59.463484+03:00", "msg": "estimate_update", "backend": "A", "old_ms": 59.63, "measured_ms": 54.77, "new_ms": 58.66, "alpha": 0.2}
+{"time": "2026-11-26T11:49:59.463602+03:00", "msg": "request", "seq": 7, "request_id": "baseline-1-7", "backend": "A", "status": 200, "result": "ok", "duration_ms": 54.77, "mode": "normal", "estimate_before_ms": 59.63, "estimate_after_ms": 58.66}
+{"time": "2026-11-26T11:49:59.466433+03:00", "msg": "assignment", "seq": 8, "request_id": "baseline-1-8", "backend": "A", "mode": "normal", "estimates_ms": {"A": 58.66, "B": 109.4, "C": 167.02}}
+{"time": "2026-11-26T11:49:59.530874+03:00", "msg": "estimate_update", "backend": "A", "old_ms": 58.66, "measured_ms": 64.33, "new_ms": 59.79, "alpha": 0.2}
+{"time": "2026-11-26T11:49:59.531052+03:00", "msg": "request", "seq": 8, "request_id": "baseline-1-8", "backend": "A", "status": 200, "result": "ok", "duration_ms": 64.33, "mode": "normal", "estimate_before_ms": 58.66, "estimate_after_ms": 59.79}
+{"time": "2026-11-26T11:49:59.533471+03:00", "msg": "assignment", "seq": 9, "request_id": "baseline-1-9", "backend": "A", "mode": "normal", "estimates_ms": {"A": 59.79, "B": 109.4, "C": 167.02}}
+{"time": "2026-11-26T11:49:59.596769+03:00", "msg": "estimate_update", "backend": "A", "old_ms": 59.79, "measured_ms": 63.17, "new_ms": 60.47, "alpha": 0.2}
+{"time": "2026-11-26T11:49:59.596924+03:00", "msg": "request", "seq": 9, "request_id": "baseline-1-9", "backend": "A", "status": 200, "result": "ok", "duration_ms": 63.17, "mode": "normal", "estimate_before_ms": 59.79, "estimate_after_ms": 60.47}
+{"time": "2026-11-26T11:49:59.599960+03:00", "msg": "assignment", "seq": 10, "request_id": "baseline-1-10", "backend": "A", "mode": "cyclic", "estimates_ms": {"A": 60.47, "B": 109.4, "C": 167.02}}
+{"time": "2026-11-26T11:49:59.661537+03:00", "msg": "estimate_update", "backend": "A", "old_ms": 60.47, "measured_ms": 61.44, "new_ms": 60.66, "alpha": 0.2}
+{"time": "2026-11-26T11:49:59.663113+03:00", "msg": "request", "seq": 10, "request_id": "baseline-1-10", "backend": "A", "status": 200, "result": "ok", "duration_ms": 61.44, "mode": "cyclic", "estimate_before_ms": 60.47, "estimate_after_ms": 60.66}
+{"time": "2026-11-26T11:49:59.666030+03:00", "msg": "assignment", "seq": 11, "request_id": "baseline-1-11", "backend": "A", "mode": "normal", "estimates_ms": {"A": 60.66, "B": 109.4, "C": 167.02}}
+{"time": "2026-11-26T11:49:59.728724+03:00", "msg": "estimate_update", "backend": "A", "old_ms": 60.66, "measured_ms": 62.57, "new_ms": 61.04, "alpha": 0.2}
+{"time": "2026-11-26T11:49:59.728994+03:00", "msg": "request", "seq": 11, "request_id": "baseline-1-11", "backend": "A", "status": 200, "result": "ok", "duration_ms": 62.57, "mode": "normal", "estimate_before_ms": 60.66, "estimate_after_ms": 61.04}
+{"time": "2026-11-26T11:49:59.733059+03:00", "msg": "assignment", "seq": 12, "request_id": "baseline-1-12", "backend": "A", "mode": "normal", "estimates_ms": {"A": 61.04, "B": 109.4, "C": 167.02}}
+{"time": "2026-11-26T11:49:59.799420+03:00", "msg": "estimate_update", "backend": "A", "old_ms": 61.04, "measured_ms": 66.21, "new_ms": 62.08, "alpha": 0.2}
+{"time": "2026-11-26T11:49:59.799551+03:00", "msg": "request", "seq": 12, "request_id": "baseline-1-12", "backend": "A", "status": 200, "result": "ok", "duration_ms": 66.21, "mode": "normal", "estimate_before_ms": 61.04, "estimate_after_ms": 62.08}
+{"time": "2026-11-26T11:49:59.803248+03:00", "msg": "assignment", "seq": 13, "request_id": "baseline-1-13", "backend": "A", "mode": "normal", "estimates_ms": {"A": 62.08, "B": 109.4, "C": 167.02}}
+{"time": "2026-11-26T11:49:59.863413+03:00", "msg": "estimate_update", "backend": "A", "old_ms": 62.08, "measured_ms": 59.95, "new_ms": 61.65, "alpha": 0.2}
+{"time": "2026-11-26T11:49:59.863543+03:00", "msg": "request", "seq": 13, "request_id": "baseline-1-13", "backend": "A", "status": 200, "result": "ok", "duration_ms": 59.95, "mode": "normal", "estimate_before_ms": 62.08, "estimate_after_ms": 61.65}
+{"time": "2026-11-26T11:49:59.865908+03:00", "msg": "assignment", "seq": 14, "request_id": "baseline-1-14", "backend": "A", "mode": "normal", "estimates_ms": {"A": 61.65, "B": 109.4, "C": 167.02}}
+{"time": "2026-11-26T11:49:59.928060+03:00", "msg": "estimate_update", "backend": "A", "old_ms": 61.65, "measured_ms": 62.02, "new_ms": 61.72, "alpha": 0.2}
+{"time": "2026-11-26T11:49:59.928173+03:00", "msg": "request", "seq": 14, "request_id": "baseline-1-14", "backend": "A", "status": 200, "result": "ok", "duration_ms": 62.02, "mode": "normal", "estimate_before_ms": 61.65, "estimate_after_ms": 61.72}
+{"time": "2026-11-26T11:49:59.932088+03:00", "msg": "assignment", "seq": 15, "request_id": "baseline-1-15", "backend": "A", "mode": "normal", "estimates_ms": {"A": 61.72, "B": 109.4, "C": 167.02}}
+{"time": "2026-11-26T11:49:59.996418+03:00", "msg": "estimate_update", "backend": "A", "old_ms": 61.72, "measured_ms": 64.17, "new_ms": 62.21, "alpha": 0.2}
+{"time": "2026-11-26T11:49:59.996544+03:00", "msg": "request", "seq": 15, "request_id": "baseline-1-15", "backend": "A", "status": 200, "result": "ok", "duration_ms": 64.17, "mode": "normal", "estimate_before_ms": 61.72, "estimate_after_ms": 62.21}
+{"time": "2026-11-26T11:49:59.999674+03:00", "msg": "assignment", "seq": 16, "request_id": "baseline-1-16", "backend": "A", "mode": "normal", "estimates_ms": {"A": 62.21, "B": 109.4, "C": 167.02}}
+{"time": "2026-11-26T11:50:00.064950+03:00", "msg": "estimate_update", "backend": "A", "old_ms": 62.21, "measured_ms": 65.11, "new_ms": 62.79, "alpha": 0.2}
+{"time": "2026-11-26T11:50:00.065104+03:00", "msg": "request", "seq": 16, "request_id": "baseline-1-16", "backend": "A", "status": 200, "result": "ok", "duration_ms": 65.11, "mode": "normal", "estimate_before_ms": 62.21, "estimate_after_ms": 62.79}
+{"time": "2026-11-26T11:50:00.067572+03:00", "msg": "assignment", "seq": 17, "request_id": "baseline-1-17", "backend": "A", "mode": "normal", "estimates_ms": {"A": 62.79, "B": 109.4, "C": 167.02}}
+{"time": "2026-11-26T11:50:00.132072+03:00", "msg": "estimate_update", "backend": "A", "old_ms": 62.79, "measured_ms": 64.34, "new_ms": 63.1, "alpha": 0.2}
+{"time": "2026-11-26T11:50:00.132227+03:00", "msg": "request", "seq": 17, "request_id": "baseline-1-17", "backend": "A", "status": 200, "result": "ok", "duration_ms": 64.34, "mode": "normal", "estimate_before_ms": 62.79, "estimate_after_ms": 63.1}
+{"time": "2026-11-26T11:50:00.134508+03:00", "msg": "assignment", "seq": 18, "request_id": "baseline-1-18", "backend": "A", "mode": "normal", "estimates_ms": {"A": 63.1, "B": 109.4, "C": 167.02}}
+{"time": "2026-11-26T11:50:00.197044+03:00", "msg": "estimate_update", "backend": "A", "old_ms": 63.1, "measured_ms": 62.39, "new_ms": 62.96, "alpha": 0.2}
+{"time": "2026-11-26T11:50:00.197516+03:00", "msg": "request", "seq": 18, "request_id": "baseline-1-18", "backend": "A", "status": 200, "result": "ok", "duration_ms": 62.39, "mode": "normal", "estimate_before_ms": 63.1, "estimate_after_ms": 62.96}
+{"time": "2026-11-26T11:50:00.200770+03:00", "msg": "assignment", "seq": 19, "request_id": "baseline-1-19", "backend": "A", "mode": "normal", "estimates_ms": {"A": 62.96, "B": 109.4, "C": 167.02}}
+{"time": "2026-11-26T11:50:00.264100+03:00", "msg": "estimate_update", "backend": "A", "old_ms": 62.96, "measured_ms": 63.18, "new_ms": 63.0, "alpha": 0.2}
+{"time": "2026-11-26T11:50:00.264222+03:00", "msg": "request", "seq": 19, "request_id": "baseline-1-19", "backend": "A", "status": 200, "result": "ok", "duration_ms": 63.18, "mode": "normal", "estimate_before_ms": 62.96, "estimate_after_ms": 63.0}
+{"time": "2026-11-26T11:50:00.266672+03:00", "msg": "assignment", "seq": 20, "request_id": "baseline-1-20", "backend": "B", "mode": "cyclic", "estimates_ms": {"A": 63.0, "B": 109.4, "C": 167.02}}
+{"time": "2026-11-26T11:50:00.414983+03:00", "msg": "estimate_update", "backend": "B", "old_ms": 109.4, "measured_ms": 148.18, "new_ms": 117.15, "alpha": 0.2}
+{"time": "2026-11-26T11:50:00.415103+03:00", "msg": "request", "seq": 20, "request_id": "baseline-1-20", "backend": "B", "status": 200, "result": "ok", "duration_ms": 148.18, "mode": "cyclic", "estimate_before_ms": 109.4, "estimate_after_ms": 117.15}
+{"time": "2026-11-26T11:50:00.418416+03:00", "msg": "assignment", "seq": 21, "request_id": "baseline-1-21", "backend": "A", "mode": "normal", "estimates_ms": {"A": 63.0, "B": 117.15, "C": 167.02}}
+{"time": "2026-11-26T11:50:00.478880+03:00", "msg": "estimate_update", "backend": "A", "old_ms": 63.0, "measured_ms": 60.32, "new_ms": 62.47, "alpha": 0.2}
+{"time": "2026-11-26T11:50:00.478974+03:00", "msg": "request", "seq": 21, "request_id": "baseline-1-21", "backend": "A", "status": 200, "result": "ok", "duration_ms": 60.32, "mode": "normal", "estimate_before_ms": 63.0, "estimate_after_ms": 62.47}
+{"time": "2026-11-26T11:50:00.483094+03:00", "msg": "assignment", "seq": 22, "request_id": "baseline-1-22", "backend": "A", "mode": "normal", "estimates_ms": {"A": 62.47, "B": 117.15, "C": 167.02}}
+{"time": "2026-11-26T11:50:00.553438+03:00", "msg": "estimate_update", "backend": "A", "old_ms": 62.47, "measured_ms": 70.19, "new_ms": 64.01, "alpha": 0.2}
+{"time": "2026-11-26T11:50:00.553840+03:00", "msg": "request", "seq": 22, "request_id": "baseline-1-22", "backend": "A", "status": 200, "result": "ok", "duration_ms": 70.19, "mode": "normal", "estimate_before_ms": 62.47, "estimate_after_ms": 64.01}
+{"time": "2026-11-26T11:50:00.560732+03:00", "msg": "assignment", "seq": 23, "request_id": "baseline-1-23", "backend": "A", "mode": "normal", "estimates_ms": {"A": 64.01, "B": 117.15, "C": 167.02}}
+{"time": "2026-11-26T11:50:00.634974+03:00", "msg": "estimate_update", "backend": "A", "old_ms": 64.01, "measured_ms": 73.86, "new_ms": 65.98, "alpha": 0.2}
+{"time": "2026-11-26T11:50:00.635101+03:00", "msg": "request", "seq": 23, "request_id": "baseline-1-23", "backend": "A", "status": 200, "result": "ok", "duration_ms": 73.86, "mode": "normal", "estimate_before_ms": 64.01, "estimate_after_ms": 65.98}
+{"time": "2026-11-26T11:50:00.637941+03:00", "msg": "assignment", "seq": 24, "request_id": "baseline-1-24", "backend": "A", "mode": "normal", "estimates_ms": {"A": 65.98, "B": 117.15, "C": 167.02}}
+{"time": "2026-11-26T11:50:00.702825+03:00", "msg": "estimate_update", "backend": "A", "old_ms": 65.98, "measured_ms": 64.71, "new_ms": 65.73, "alpha": 0.2}
+{"time": "2026-11-26T11:50:00.703097+03:00", "msg": "request", "seq": 24, "request_id": "baseline-1-24", "backend": "A", "status": 200, "result": "ok", "duration_ms": 64.71, "mode": "normal", "estimate_before_ms": 65.98, "estimate_after_ms": 65.73}
+{"time": "2026-11-26T11:50:00.707553+03:00", "msg": "assignment", "seq": 25, "request_id": "baseline-1-25", "backend": "A", "mode": "normal", "estimates_ms": {"A": 65.73, "B": 117.15, "C": 167.02}}
+{"time": "2026-11-26T11:50:00.767063+03:00", "msg": "estimate_update", "backend": "A", "old_ms": 65.73, "measured_ms": 59.27, "new_ms": 64.43, "alpha": 0.2}
+{"time": "2026-11-26T11:50:00.767256+03:00", "msg": "request", "seq": 25, "request_id": "baseline-1-25", "backend": "A", "status": 200, "result": "ok", "duration_ms": 59.27, "mode": "normal", "estimate_before_ms": 65.73, "estimate_after_ms": 64.43}
+{"time": "2026-11-26T11:50:00.771067+03:00", "msg": "assignment", "seq": 26, "request_id": "baseline-1-26", "backend": "A", "mode": "normal", "estimates_ms": {"A": 64.43, "B": 117.15, "C": 167.02}}
+{"time": "2026-11-26T11:50:00.831254+03:00", "msg": "estimate_update", "backend": "A", "old_ms": 64.43, "measured_ms": 59.98, "new_ms": 63.54, "alpha": 0.2}
+{"time": "2026-11-26T11:50:00.831427+03:00", "msg": "request", "seq": 26, "request_id": "baseline-1-26", "backend": "A", "status": 200, "result": "ok", "duration_ms": 59.98, "mode": "normal", "estimate_before_ms": 64.43, "estimate_after_ms": 63.54}
+{"time": "2026-11-26T11:50:00.834623+03:00", "msg": "assignment", "seq": 27, "request_id": "baseline-1-27", "backend": "A", "mode": "normal", "estimates_ms": {"A": 63.54, "B": 117.15, "C": 167.02}}
+{"time": "2026-11-26T11:50:00.903693+03:00", "msg": "estimate_update", "backend": "A", "old_ms": 63.54, "measured_ms": 68.9, "new_ms": 64.61, "alpha": 0.2}
+{"time": "2026-11-26T11:50:00.904050+03:00", "msg": "request", "seq": 27, "request_id": "baseline-1-27", "backend": "A", "status": 200, "result": "ok", "duration_ms": 68.9, "mode": "normal", "estimate_before_ms": 63.54, "estimate_after_ms": 64.61}
+{"time": "2026-11-26T11:50:00.909989+03:00", "msg": "assignment", "seq": 28, "request_id": "baseline-1-28", "backend": "A", "mode": "normal", "estimates_ms": {"A": 64.61, "B": 117.15, "C": 167.02}}
+{"time": "2026-11-26T11:50:00.967059+03:00", "msg": "estimate_update", "backend": "A", "old_ms": 64.61, "measured_ms": 56.24, "new_ms": 62.94, "alpha": 0.2}
+{"time": "2026-11-26T11:50:00.967485+03:00", "msg": "request", "seq": 28, "request_id": "baseline-1-28", "backend": "A", "status": 200, "result": "ok", "duration_ms": 56.24, "mode": "normal", "estimate_before_ms": 64.61, "estimate_after_ms": 62.94}
+{"time": "2026-11-26T11:50:00.974967+03:00", "msg": "assignment", "seq": 29, "request_id": "baseline-1-29", "backend": "A", "mode": "normal", "estimates_ms": {"A": 62.94, "B": 117.15, "C": 167.02}}
+{"time": "2026-11-26T11:50:01.031898+03:00", "msg": "estimate_update", "backend": "A", "old_ms": 62.94, "measured_ms": 56.69, "new_ms": 61.69, "alpha": 0.2}
+{"time": "2026-11-26T11:50:01.032073+03:00", "msg": "request", "seq": 29, "request_id": "baseline-1-29", "backend": "A", "status": 200, "result": "ok", "duration_ms": 56.69, "mode": "normal", "estimate_before_ms": 62.94, "estimate_after_ms": 61.69}
+{"time": "2026-11-26T11:50:01.035072+03:00", "msg": "assignment", "seq": 30, "request_id": "baseline-1-30", "backend": "C", "mode": "cyclic", "estimates_ms": {"A": 61.69, "B": 117.15, "C": 167.02}}
+{"time": "2026-11-26T11:50:01.198763+03:00", "msg": "estimate_update", "backend": "C", "old_ms": 167.02, "measured_ms": 163.54, "new_ms": 166.33, "alpha": 0.2}
+{"time": "2026-11-26T11:50:01.198976+03:00", "msg": "request", "seq": 30, "request_id": "baseline-1-30", "backend": "C", "status": 200, "result": "ok", "duration_ms": 163.54, "mode": "cyclic", "estimate_before_ms": 167.02, "estimate_after_ms": 166.33}
+{"time": "2026-11-26T11:50:01.201395+03:00", "msg": "scenario", "scenario": "baseline", "phase": "finished", "result": {"total": 30, "status_counts": {"200": 30}, "backend_counts": {"A": 28, "B": 1, "C": 1}, "mean_ms": 72.9, "median_ms": 66.5, "max_ms": 166.8, "note": "Ожидается A ≈ 28, B = 1, C = 1"}}

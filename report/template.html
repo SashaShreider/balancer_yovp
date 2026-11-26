@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Разработка балансировщика нагрузки с методом Least Time</title>
+  <style>
+    @page {
+      size: A4;
+      margin: 20mm 18mm;
+    }
+
+    body {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 24px 32px 48px;
+      font: 12pt/1.45 "Times New Roman", Times, serif;
+      color: #111;
+      background: #fff;
+    }
+
+    h1, h2, h3, h4 {
+      font-family: "Segoe UI", Arial, sans-serif;
+      color: #111;
+      line-height: 1.25;
+    }
+
+    h1 {
+      font-size: 19pt;
+      margin: 0 0 14px;
+    }
+
+    h2 {
+      font-size: 15pt;
+      margin: 24px 0 10px;
+      page-break-after: avoid;
+    }
+
+    h3 {
+      font-size: 13pt;
+      margin: 18px 0 8px;
+      page-break-after: avoid;
+    }
+
+    p {
+      margin: 8px 0;
+      text-align: justify;
+    }
+
+    ul, ol {
+      margin: 8px 0 8px 24px;
+    }
+
+    li {
+      margin: 3px 0;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 12px 0;
+      font-size: 10.5pt;
+      page-break-inside: avoid;
+    }
+
+    th, td {
+      border: 1px solid #555;
+      padding: 4px 6px;
+      vertical-align: top;
+      text-align: left;
+    }
+
+    th {
+      background: #eef1f4;
+      font-family: "Segoe UI", Arial, sans-serif;
+      font-size: 10pt;
+    }
+
+    code, pre {
+      font-family: Consolas, "Courier New", monospace;
+      font-size: 9.5pt;
+    }
+
+    pre {
+      background: #f7f7f7;
+      border: 1px solid #ccc;
+      padding: 8px 10px;
+      overflow-x: auto;
+      white-space: pre-wrap;
+      page-break-inside: avoid;
+    }
+
+    figure {
+      margin: 16px 0;
+      text-align: center;
+      page-break-inside: avoid;
+    }
+
+    figure img {
+      max-width: 100%;
+      height: auto;
+    }
+
+    figcaption, .caption {
+      margin-top: 5px;
+      font-size: 10.5pt;
+      text-align: center;
+    }
+
+    blockquote {
+      margin: 12px 0;
+      padding: 6px 14px;
+      border-left: 3px solid #999;
+      background: #fafafa;
+    }
+
+    .toc {
+      border: 1px solid #ccc;
+      background: #fafafa;
+      padding: 10px 18px 12px;
+      margin: 16px 0 24px;
+      font-size: 11pt;
+    }
+
+    .toc ul {
+      list-style: none;
+      margin: 4px 0;
+      padding-left: 16px;
+    }
+
+    .toc > ul {
+      padding-left: 0;
+    }
+
+    .toc a {
+      color: #111;
+      text-decoration: none;
+    }
+
+    .title-page {
+      min-height: 245mm;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      text-align: center;
+      page-break-after: always;
+      font-family: "Times New Roman", Times, serif;
+    }
+
+    .title-page .top {
+      margin-top: 8mm;
+    }
+
+    .title-page .university {
+      font-size: 12pt;
+      line-height: 1.5;
+      text-transform: uppercase;
+    }
+
+    .title-page .blank {
+      display: inline-block;
+      min-width: 300px;
+      border-bottom: 1px solid #111;
+    }
+
+    .title-page h1 {
+      font-size: 24pt;
+      margin: 12mm 0 6mm;
+      text-transform: uppercase;
+    }
+
+    .title-page h2 {
+      font-size: 18pt;
+      margin: 0 auto 16mm;
+      max-width: 700px;
+      font-weight: 500;
+    }
+
+    .title-page .meta {
+      font-size: 12pt;
+      line-height: 1.8;
+      margin: 0 auto;
+      text-align: left;
+      display: inline-block;
+    }
+
+    .title-page .bottom {
+      margin-bottom: 8mm;
+      font-size: 12pt;
+    }
+
+    .small-note {
+      color: #555;
+      font-size: 9.5pt;
+    }
+
+    @media print {
+      body {
+        max-width: none;
+        padding: 0;
+      }
+
+      main.content > h1 {
+        page-break-before: always;
+      }
+
+      .no-print {
+        display: none;
+      }
+
+      a {
+        color: #111;
+        text-decoration: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<div class="title-page">
+  <div class="top">
+    <div class="university">
+      Вуз: <span class="blank"></span><br>
+      Кафедра: <span class="blank"></span>
+    </div>
+  </div>
+
+  <div>
+    <p>Практическая работа</p>
+    <h1>Разработка балансировщика нагрузки<br>с методом Least Time</h1>
+    <p>по дисциплине</p>
+    <p><span class="blank"></span></p>
+    <p class="meta">
+      Выполнил: <span class="blank"></span><br>
+      Группа: <span class="blank"></span><br>
+      Проверил: <span class="blank"></span>
+    </p>
+  </div>
+
+  <div class="bottom">
+    Москва, 2026 г.
+  </div>
+</div>
+
+<main class="content">
+{{content}}
+</main>
+
+</body>
+</html>

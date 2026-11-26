@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Least Time Balancer</title>
+  <link rel="stylesheet" href="/ui/static/style.css?v=7">
+</head>
+<body>
+  <header>
+    <h1>Least Time Balancer</h1>
+    <p id="summary">Загрузка…</p>
+  </header>
+
+  <div class="layout">
+    <main>
+      <div class="row">
+        <label>α <input id="alpha" type="number" step="0.1" min="0.1" max="1"></label>
+        <button id="apply-alpha">Применить α</button>
+        <button id="probe-all">Проба всех</button>
+        <button id="stop">Остановить балансировщик</button>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Сервер</th>
+              <th>База, мс</th>
+              <th>Последнее, мс</th>
+              <th>Оценка, мс</th>
+              <th>Состояние</th>
+              <th>Активных</th>
+              <th>Health</th>
+              <th>Проба, мс</th>
+              <th>Действия</th>
+            </tr>
+          </thead>
+          <tbody id="servers"></tbody>
+        </table>
+      </div>
+
+      <section class="card">
+        <div class="section-head">
+          <h2>Активные соединения</h2>
+          <button id="clear-view">Остановить и очистить журнал</button>
+        </div>
+        <div id="chart" class="chart"></div>
+      </section>
+
+      <h2>Генератор запросов</h2>
+      <div class="row">
+        <label>Количество <input id="req-count" type="number" value="10" min="1"></label>
+        <label>Параллельно <input id="req-concurrency" type="number" value="1" min="1"></label>
+        <label>Пауза между запросами, мс
+          <input id="req-pause" type="number" value="0" min="0">
+        </label>
+        <label>Задержка после каждых 5 запросов, мс
+          <input id="req-pause-after" type="number" value="0" min="0">
+        </label>
+        <button id="send">Отправить</button>
+      </div>
+      <pre id="results"></pre>
+
+      <h2>Журнал</h2>
+      <pre id="logs"></pre>
+    </main>
+
+    <aside class="sidebar">
+      <h2>Тестовые сценарии</h2>
+      <div id="scenario-status" class="scenario-status"></div>
+      <div id="scenarios"></div>
+      <div id="scenario-result"></div>
+    </aside>
+  </div>
+
+  <script src="/ui/static/app.js?v=7"></script>
+</body>
+</html>

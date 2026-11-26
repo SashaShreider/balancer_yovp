@@ -1,0 +1,51 @@
+{"time": "2026-11-26T11:50:03.404430+03:00", "msg": "probe_ok", "backend": "A", "measured_ms": 59.53, "estimate_ms": 59.53}
+{"time": "2026-11-26T11:50:03.404661+03:00", "msg": "backend_up", "backend": "A", "probe_ms": 59.53}
+{"time": "2026-11-26T11:50:03.516146+03:00", "msg": "probe_ok", "backend": "B", "measured_ms": 109.68, "estimate_ms": 109.68}
+{"time": "2026-11-26T11:50:03.516388+03:00", "msg": "backend_up", "backend": "B", "probe_ms": 109.68}
+{"time": "2026-11-26T11:50:03.686696+03:00", "msg": "probe_ok", "backend": "C", "measured_ms": 167.5, "estimate_ms": 167.5}
+{"time": "2026-11-26T11:50:03.686804+03:00", "msg": "backend_up", "backend": "C", "probe_ms": 167.5}
+{"time": "2026-11-26T11:50:03.686897+03:00", "msg": "scenario", "scenario": "slow-a", "phase": "started"}
+{"time": "2026-11-26T11:50:03.686940+03:00", "msg": "scenario_marker", "scenario": "slow-a", "label": "Старт сценария"}
+{"time": "2026-11-26T11:50:03.689356+03:00", "msg": "scenario_marker", "scenario": "slow-a", "label": "A замедлен"}
+{"time": "2026-11-26T11:50:04.199347+03:00", "msg": "probe_ok", "backend": "A", "measured_ms": 508.0, "estimate_ms": 508.0}
+{"time": "2026-11-26T11:50:04.199442+03:00", "msg": "backend_up", "backend": "A", "probe_ms": 508.0}
+{"time": "2026-11-26T11:50:04.203075+03:00", "msg": "assignment", "seq": 1, "request_id": "slow-2-1", "backend": "B", "mode": "normal", "estimates_ms": {"A": 508.0, "B": 109.68, "C": 167.5}}
+{"time": "2026-11-26T11:50:04.317496+03:00", "msg": "estimate_update", "backend": "B", "old_ms": 109.68, "measured_ms": 114.27, "new_ms": 110.6, "alpha": 0.2}
+{"time": "2026-11-26T11:50:04.317615+03:00", "msg": "request", "seq": 1, "request_id": "slow-2-1", "backend": "B", "status": 200, "result": "ok", "duration_ms": 114.27, "mode": "normal", "estimate_before_ms": 109.68, "estimate_after_ms": 110.6}
+{"time": "2026-11-26T11:50:04.321815+03:00", "msg": "assignment", "seq": 2, "request_id": "slow-2-2", "backend": "B", "mode": "normal", "estimates_ms": {"A": 508.0, "B": 110.6, "C": 167.5}}
+{"time": "2026-11-26T11:50:04.435154+03:00", "msg": "estimate_update", "backend": "B", "old_ms": 110.6, "measured_ms": 113.17, "new_ms": 111.11, "alpha": 0.2}
+{"time": "2026-11-26T11:50:04.435333+03:00", "msg": "request", "seq": 2, "request_id": "slow-2-2", "backend": "B", "status": 200, "result": "ok", "duration_ms": 113.17, "mode": "normal", "estimate_before_ms": 110.6, "estimate_after_ms": 111.11}
+{"time": "2026-11-26T11:50:04.438448+03:00", "msg": "assignment", "seq": 3, "request_id": "slow-2-3", "backend": "B", "mode": "normal", "estimates_ms": {"A": 508.0, "B": 111.11, "C": 167.5}}
+{"time": "2026-11-26T11:50:04.548981+03:00", "msg": "estimate_update", "backend": "B", "old_ms": 111.11, "measured_ms": 110.36, "new_ms": 110.96, "alpha": 0.2}
+{"time": "2026-11-26T11:50:04.549082+03:00", "msg": "request", "seq": 3, "request_id": "slow-2-3", "backend": "B", "status": 200, "result": "ok", "duration_ms": 110.36, "mode": "normal", "estimate_before_ms": 111.11, "estimate_after_ms": 110.96}
+{"time": "2026-11-26T11:50:04.552413+03:00", "msg": "assignment", "seq": 4, "request_id": "slow-2-4", "backend": "B", "mode": "normal", "estimates_ms": {"A": 508.0, "B": 110.96, "C": 167.5}}
+{"time": "2026-11-26T11:50:04.667962+03:00", "msg": "estimate_update", "backend": "B", "old_ms": 110.96, "measured_ms": 115.33, "new_ms": 111.83, "alpha": 0.2}
+{"time": "2026-11-26T11:50:04.668094+03:00", "msg": "request", "seq": 4, "request_id": "slow-2-4", "backend": "B", "status": 200, "result": "ok", "duration_ms": 115.33, "mode": "normal", "estimate_before_ms": 110.96, "estimate_after_ms": 111.83}
+{"time": "2026-11-26T11:50:04.671998+03:00", "msg": "assignment", "seq": 5, "request_id": "slow-2-5", "backend": "B", "mode": "normal", "estimates_ms": {"A": 508.0, "B": 111.83, "C": 167.5}}
+{"time": "2026-11-26T11:50:04.786452+03:00", "msg": "estimate_update", "backend": "B", "old_ms": 111.83, "measured_ms": 114.3, "new_ms": 112.33, "alpha": 0.2}
+{"time": "2026-11-26T11:50:04.786577+03:00", "msg": "request", "seq": 5, "request_id": "slow-2-5", "backend": "B", "status": 200, "result": "ok", "duration_ms": 114.3, "mode": "normal", "estimate_before_ms": 111.83, "estimate_after_ms": 112.33}
+{"time": "2026-11-26T11:50:04.789516+03:00", "msg": "assignment", "seq": 6, "request_id": "slow-2-6", "backend": "B", "mode": "normal", "estimates_ms": {"A": 508.0, "B": 112.33, "C": 167.5}}
+{"time": "2026-11-26T11:50:04.899768+03:00", "msg": "estimate_update", "backend": "B", "old_ms": 112.33, "measured_ms": 110.1, "new_ms": 111.88, "alpha": 0.2}
+{"time": "2026-11-26T11:50:04.899908+03:00", "msg": "request", "seq": 6, "request_id": "slow-2-6", "backend": "B", "status": 200, "result": "ok", "duration_ms": 110.1, "mode": "normal", "estimate_before_ms": 112.33, "estimate_after_ms": 111.88}
+{"time": "2026-11-26T11:50:04.904054+03:00", "msg": "assignment", "seq": 7, "request_id": "slow-2-7", "backend": "B", "mode": "normal", "estimates_ms": {"A": 508.0, "B": 111.88, "C": 167.5}}
+{"time": "2026-11-26T11:50:05.017358+03:00", "msg": "estimate_update", "backend": "B", "old_ms": 111.88, "measured_ms": 113.16, "new_ms": 112.14, "alpha": 0.2}
+{"time": "2026-11-26T11:50:05.017471+03:00", "msg": "request", "seq": 7, "request_id": "slow-2-7", "backend": "B", "status": 200, "result": "ok", "duration_ms": 113.16, "mode": "normal", "estimate_before_ms": 111.88, "estimate_after_ms": 112.14}
+{"time": "2026-11-26T11:50:05.021672+03:00", "msg": "assignment", "seq": 8, "request_id": "slow-2-8", "backend": "B", "mode": "normal", "estimates_ms": {"A": 508.0, "B": 112.14, "C": 167.5}}
+{"time": "2026-11-26T11:50:05.134133+03:00", "msg": "estimate_update", "backend": "B", "old_ms": 112.14, "measured_ms": 112.34, "new_ms": 112.18, "alpha": 0.2}
+{"time": "2026-11-26T11:50:05.134266+03:00", "msg": "request", "seq": 8, "request_id": "slow-2-8", "backend": "B", "status": 200, "result": "ok", "duration_ms": 112.34, "mode": "normal", "estimate_before_ms": 112.14, "estimate_after_ms": 112.18}
+{"time": "2026-11-26T11:50:05.138584+03:00", "msg": "assignment", "seq": 9, "request_id": "slow-2-9", "backend": "B", "mode": "normal", "estimates_ms": {"A": 508.0, "B": 112.18, "C": 167.5}}
+{"time": "2026-11-26T11:50:05.249304+03:00", "msg": "estimate_update", "backend": "B", "old_ms": 112.18, "measured_ms": 110.57, "new_ms": 111.86, "alpha": 0.2}
+{"time": "2026-11-26T11:50:05.249431+03:00", "msg": "request", "seq": 9, "request_id": "slow-2-9", "backend": "B", "status": 200, "result": "ok", "duration_ms": 110.57, "mode": "normal", "estimate_before_ms": 112.18, "estimate_after_ms": 111.86}
+{"time": "2026-11-26T11:50:05.254616+03:00", "msg": "assignment", "seq": 10, "request_id": "slow-2-10", "backend": "A", "mode": "cyclic", "estimates_ms": {"A": 508.0, "B": 111.86, "C": 167.5}}
+{"time": "2026-11-26T11:50:05.766810+03:00", "msg": "estimate_update", "backend": "A", "old_ms": 508.0, "measured_ms": 511.9, "new_ms": 508.78, "alpha": 0.2}
+{"time": "2026-11-26T11:50:05.766906+03:00", "msg": "request", "seq": 10, "request_id": "slow-2-10", "backend": "A", "status": 200, "result": "ok", "duration_ms": 511.9, "mode": "cyclic", "estimate_before_ms": 508.0, "estimate_after_ms": 508.78}
+{"time": "2026-11-26T11:50:05.771080+03:00", "msg": "assignment", "seq": 11, "request_id": "slow-2-11", "backend": "B", "mode": "normal", "estimates_ms": {"A": 508.78, "B": 111.86, "C": 167.5}}
+{"time": "2026-11-26T11:50:05.875033+03:00", "msg": "estimate_update", "backend": "B", "old_ms": 111.86, "measured_ms": 103.74, "new_ms": 110.23, "alpha": 0.2}
+{"time": "2026-11-26T11:50:05.875129+03:00", "msg": "request", "seq": 11, "request_id": "slow-2-11", "backend": "B", "status": 200, "result": "ok", "duration_ms": 103.74, "mode": "normal", "estimate_before_ms": 111.86, "estimate_after_ms": 110.23}
+{"time": "2026-11-26T11:50:05.881277+03:00", "msg": "assignment", "seq": 12, "request_id": "slow-2-12", "backend": "B", "mode": "normal", "estimates_ms": {"A": 508.78, "B": 110.23, "C": 167.5}}
+{"time": "2026-11-26T11:50:05.987871+03:00", "msg": "estimate_update", "backend": "B", "old_ms": 110.23, "measured_ms": 106.41, "new_ms": 109.47, "alpha": 0.2}
+{"time": "2026-11-26T11:50:05.988037+03:00", "msg": "request", "seq": 12, "request_id": "slow-2-12", "backend": "B", "status": 200, "result": "ok", "duration_ms": 106.41, "mode": "normal", "estimate_before_ms": 110.23, "estimate_after_ms": 109.47}
+{"time": "2026-11-26T11:50:06.054981+03:00", "msg": "probe_ok", "backend": "A", "measured_ms": 62.12, "estimate_ms": 62.12}
+{"time": "2026-11-26T11:50:06.055173+03:00", "msg": "backend_up", "backend": "A", "probe_ms": 62.12}
+{"time": "2026-11-26T11:50:06.055318+03:00", "msg": "scenario_marker", "scenario": "slow-a", "label": "A восстановлен"}
+{"time": "2026-11-26T11:50:06.055438+03:00", "msg": "scenario", "scenario": "slow-a", "phase": "finished", "result": {"total": 12, "status_counts": {"200": 12}, "backend_counts": {"B": 11, "A": 1}, "mean_ms": 149.0, "median_ms": 117.3, "max_ms": 517.0, "note": "Ожидается переход обычных запросов на B"}}

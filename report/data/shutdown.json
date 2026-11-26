@@ -1,0 +1,27 @@
+[
+  {
+    "request_id": "stop-1",
+    "status": 200,
+    "ms": 1523.8
+  },
+  {
+    "request_id": "stop-2",
+    "status": 200,
+    "ms": 1523.8
+  },
+  {
+    "request_id": "stop-3",
+    "status": 200,
+    "ms": 1521.0
+  },
+  {
+    "request_id": "stop-4",
+    "status": 200,
+    "ms": 1521.7
+  },
+  {
+    "request_id": "stop-5",
+    "status": 200,
+    "ms": 1521.9
+  }
+]

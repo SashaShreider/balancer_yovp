@@ -1,0 +1,4 @@
+{"time": "2026-11-26T11:50:45.532685+03:00", "msg": "backend_down", "backend": "A", "failures": 2, "active": 0}
+{"time": "2026-11-26T11:50:45.533074+03:00", "msg": "backend_down", "backend": "C", "failures": 2, "active": 0}
+{"time": "2026-11-26T11:50:45.533278+03:00", "msg": "backend_down", "backend": "B", "failures": 2, "active": 0}
+{"time": "2026-11-26T11:50:47.134217+03:00", "msg": "request", "request_id": "alldown-1", "status": 503, "result": "no_backends"}

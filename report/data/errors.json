@@ -1,0 +1,109 @@
+{
+  "id": "errors",
+  "elapsed": 5.0,
+  "result": {
+    "requests": [
+      {
+        "label": "обычный",
+        "request_id": "errors-6-1",
+        "status": 200,
+        "backend": "A",
+        "ms": 67.9,
+        "error": null
+      },
+      {
+        "label": "status=500",
+        "request_id": "errors-6-2",
+        "status": 500,
+        "backend": "A",
+        "ms": 65.5,
+        "error": null
+      },
+      {
+        "label": "delay=3s",
+        "request_id": "errors-6-3",
+        "status": 504,
+        "backend": "",
+        "ms": 2009.6,
+        "error": null
+      }
+    ],
+    "note": "500 передаётся, delay=3s даёт 504 через 2 с"
+  },
+  "timeline": {
+    "ids": [
+      "A",
+      "B",
+      "C"
+    ],
+    "elapsed": 2.144,
+    "samples": [
+      {
+        "t": 0.003,
+        "values": [
+          1,
+          0,
+          0
+        ]
+      },
+      {
+        "t": 0.067,
+        "values": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "t": 0.072,
+        "values": [
+          1,
+          0,
+          0
+        ]
+      },
+      {
+        "t": 0.133,
+        "values": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "t": 0.137,
+        "values": [
+          1,
+          0,
+          0
+        ]
+      },
+      {
+        "t": 2.14,
+        "values": [
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    "markers": [
+      {
+        "t": 0.0,
+        "label": "Старт сценария"
+      },
+      {
+        "t": 0.068,
+        "label": "обычный"
+      },
+      {
+        "t": 0.134,
+        "label": "status=500"
+      },
+      {
+        "t": 2.144,
+        "label": "delay=3s"
+      }
+    ]
+  }
+}
