@@ -1,10 +1,12 @@
 from __future__ import annotations
 
 import asyncio
-import os
 import re
+from collections.abc import Awaitable, Callable
 
 from aiohttp import web
+
+RestartCallback = Callable[[], Awaitable[None]]
 
 
 def parse_delay(value: str | None, default_ms: float) -> float:
@@ -20,7 +22,7 @@ def parse_delay(value: str | None, default_ms: float) -> float:
 def create_app(
     backend_id: str,
     delay_ms: float,
-    restart_command: list[str] | None = None,
+    on_restart: RestartCallback | None = None,
 ) -> web.Application:
     state = {"healthy": True, "delay_ms": float(delay_ms)}
 
@@ -62,23 +64,17 @@ def create_app(
             state["delay_ms"] = float(data["delay_ms"])
         return web.json_response(state)
 
-    async def restart(request: web.Request) -> web.Response:
-        if restart_command is None:
+    async def restart_handler(request: web.Request) -> web.Response:
+        if on_restart is None:
             return web.json_response(
                 {"status": "unsupported"}, status=400
             )
-
-        async def replace_process() -> None:
-            # Даём ответу уйти клиенту и только затем заменяем процесс.
-            await asyncio.sleep(0.3)
-            os.execv(restart_command[0], restart_command)
-
-        asyncio.create_task(replace_process())
+        asyncio.create_task(on_restart())
         return web.json_response({"status": "restarting"})
 
     app = web.Application()
     app.router.add_get("/work", work)
     app.router.add_get("/health", health)
     app.router.add_post("/_control", control)
-    app.router.add_post("/_control/restart", restart)
+    app.router.add_post("/_control/restart", restart_handler)
     return app

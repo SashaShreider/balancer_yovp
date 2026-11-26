@@ -4,7 +4,15 @@ HTTP-балансировщик Least Time для трёх локальных с
 
 ## Запуск
 
-Из корня проекта:
+Из корня проекта. Если `.venv` ещё нет (например, после `git clone`):
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
+```
+
+В дальнейшем достаточно активировать окружение:
 
 ```powershell
 .\.venv\Scripts\Activate.ps1

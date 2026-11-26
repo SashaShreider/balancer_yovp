@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+import asyncio
+
 import pytest
 from aiohttp.test_utils import TestClient, TestServer
 
@@ -56,7 +58,21 @@ async def test_work_can_return_error_status() -> None:
 
 
 @pytest.mark.asyncio
-async def test_restart_requires_command() -> None:
+async def test_restart_requires_callback() -> None:
     async with TestClient(TestServer(create_app("A", 10))) as client:
         response = await client.post("/_control/restart")
         assert response.status == 400
+
+
+@pytest.mark.asyncio
+async def test_restart_calls_callback() -> None:
+    restarted = asyncio.Event()
+
+    async def restart() -> None:
+        restarted.set()
+
+    app = create_app("A", 10, restart)
+    async with TestClient(TestServer(app)) as client:
+        response = await client.post("/_control/restart")
+        assert response.status == 200
+        await asyncio.wait_for(restarted.wait(), timeout=1)
