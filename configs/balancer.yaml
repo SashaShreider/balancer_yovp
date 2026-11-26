@@ -1,0 +1,17 @@
+listen: 127.0.0.1:8080
+request_timeout: 2s
+shutdown_timeout: 5s
+alpha: 0.2
+probe_every: 10
+health_interval: 1s
+health_timeout: 300ms
+fall: 2
+rise: 2
+event_log: logs/balancer.jsonl
+backends:
+  - id: A
+    url: http://127.0.0.1:9001
+  - id: B
+    url: http://127.0.0.1:9002
+  - id: C
+    url: http://127.0.0.1:9003

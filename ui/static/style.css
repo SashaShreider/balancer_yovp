@@ -1,0 +1,286 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font: 14px/1.45 "Segoe UI", Arial, sans-serif;
+  margin: 16px;
+  color: #111;
+  background: #fff;
+}
+
+h1 {
+  font-size: 22px;
+  margin: 0 0 4px;
+}
+
+h2 {
+  font-size: 17px;
+  margin: 20px 0 8px;
+}
+
+h3 {
+  font-size: 14px;
+}
+
+.table-wrap {
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+.table-wrap table {
+  min-width: 820px;
+}
+
+table {
+  border-collapse: collapse;
+  margin: 8px 0;
+}
+
+th,
+td {
+  border: 1px solid #999;
+  padding: 3px 6px;
+  text-align: left;
+  vertical-align: top;
+}
+
+th {
+  background: #eee;
+  white-space: nowrap;
+}
+
+input[type="number"] {
+  width: 72px;
+}
+
+button {
+  padding: 3px 9px;
+  font: inherit;
+}
+
+button:disabled,
+input:disabled {
+  opacity: 0.55;
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  margin: 8px 0;
+}
+
+pre {
+  border: 1px solid #ccc;
+  background: #fafafa;
+  padding: 8px;
+  max-height: 300px;
+  overflow: auto;
+  white-space: pre-wrap;
+  font: 12px/1.35 Consolas, "Courier New", monospace;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 360px;
+  gap: 18px;
+  align-items: start;
+}
+
+.layout main {
+  min-width: 0;
+}
+
+.sidebar {
+  position: sticky;
+  top: 12px;
+  border-left: 1px solid #ddd;
+  padding-left: 16px;
+}
+
+.card {
+  border: 1px solid #ccc;
+  padding: 6px 12px 10px;
+  margin: 14px 0;
+}
+
+.hint {
+  color: #666;
+  font-size: 12px;
+  margin: 4px 0;
+}
+
+.section-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.section-head h2 {
+  margin-bottom: 0;
+}
+
+.chart {
+  width: 100%;
+  overflow: hidden;
+}
+
+.chart svg {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  border: 1px solid #ddd;
+  background: #fff;
+}
+
+.grid {
+  stroke: #e4e4e4;
+  stroke-width: 1;
+}
+
+.axis {
+  stroke: #555;
+  stroke-width: 1;
+}
+
+.axis-label {
+  font-size: 11px;
+  fill: #333;
+}
+
+.axis-title {
+  font-size: 12px;
+  fill: #222;
+}
+
+.series {
+  fill: none;
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+
+.marker {
+  stroke: #444;
+  stroke-width: 1;
+  stroke-dasharray: 4 3;
+}
+
+.marker-label {
+  font-size: 10px;
+  fill: #222;
+}
+
+.legend-line {
+  stroke-width: 2;
+}
+
+.legend-label {
+  font-size: 11px;
+  fill: #222;
+}
+
+.scenario-status {
+  border-left: 4px solid #999;
+  background: #f5f5f5;
+  padding: 6px 8px;
+  margin: 8px 0;
+  font-size: 13px;
+}
+
+.scenario-status.running {
+  border-color: #b60;
+  background: #fff8e8;
+}
+
+.scenario-status.done {
+  border-color: #060;
+  background: #f1fbf1;
+}
+
+.scenario-status.error {
+  border-color: #b00;
+  background: #fff0f0;
+}
+
+.scenario-card {
+  border: 1px solid #ccc;
+  padding: 8px 10px;
+  margin: 8px 0;
+  background: #fcfcfc;
+}
+
+.scenario-card.active {
+  border-color: #b60;
+  background: #fff8e8;
+}
+
+.scenario-card h3 {
+  margin: 0 0 4px;
+}
+
+.scenario-card p {
+  margin: 4px 0;
+}
+
+.scenario-meta {
+  color: #666;
+  font-size: 12px;
+}
+
+.result-table {
+  width: 100%;
+  font-size: 12px;
+}
+
+.result-table th,
+.result-table td {
+  padding: 2px 4px;
+}
+
+.result-table th:first-child,
+.result-table td:first-child {
+  white-space: nowrap;
+}
+
+#stop {
+  background: #fff0f0;
+}
+
+.up {
+  color: #060;
+  font-weight: 600;
+}
+
+.down {
+  color: #b00;
+  font-weight: 600;
+}
+
+.probing {
+  color: #b60;
+  font-weight: 600;
+}
+
+.draining {
+  color: #666;
+  font-weight: 600;
+}
+
+@media (max-width: 1100px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+
+  .sidebar {
+    position: static;
+    border-left: 0;
+    border-top: 1px solid #ddd;
+    padding-left: 0;
+    padding-top: 8px;
+  }
+}
